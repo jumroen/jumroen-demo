@@ -1,0 +1,6 @@
+{
+  "API_BASE_URL": "",
+  "KEYCLOAK_URL": "",
+  "KEYCLOAK_REALM": "",
+  "KEYCLOAK_CLIENT_ID": ""
+}

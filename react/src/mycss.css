@@ -1,0 +1,856 @@
+/* ============================================================================
+   OPTIMIZED CSS - 14px BASE FONT WITH HEADER OPTIMIZATION
+   ============================================================================
+   
+   Key Features:
+   - Base font size: 14px (balanced readability and space)
+   - Optimized headers: 38px height (saves 22px per page)
+   - Table padding: 1px (vertical) × 3px (horizontal)
+   - Form elements: 14px font size
+   - Container width: 97% (more screen space)
+   - Compact spacing throughout
+   - Unified button styles with tooltips
+   
+   ============================================================================ */
+
+/* ========================================
+   CSS VARIABLES
+   ======================================== */
+
+:root {
+    /* Header settings */
+    --header-height: 38px;
+    --header-padding-y: 4px;
+    --header-padding-x: 8px;
+    --header-font-size: 16px;
+    --header-button-height: 28px;
+    --header-gap: 8px;
+    
+    /* Common colors */
+    --color-primary: #0d6efd;
+    --color-primary-hover: #0a58ca;
+    --color-success: #198754;
+    --color-success-hover: #146c43;
+    --color-danger: #dc3545;
+    --color-danger-hover: #bb2d3b;
+    --color-warning: #ffc107;
+    --color-warning-hover: #ffca2c;
+    --color-secondary: #6c757d;
+    --color-secondary-hover: #5c636a;
+    
+    /* Readonly/Disabled field colors */
+    --readonly-bg: #e7f3ff;
+    --readonly-color: #004085;
+    --readonly-border: #b8daff;
+    
+    /* Border color */
+    --border-color: #b1bbc4;
+    
+    /* Base font size */
+    --font-size-base: 14px;
+    --font-size-sm: 12px;
+    --font-size-lg: 16px;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    min-height: 100vh;
+    font-size: var(--font-size-base);
+    -webkit-overflow-scrolling: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+    padding: 0;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1.35rem; }
+h4 { font-size: 1.15rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.95rem; }
+
+/* ========================================
+   UNIFIED HEADER STYLES
+   ======================================== */
+
+.app-header,
+.screen-header,
+.form-edit-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background-color: #fff !important;
+    border-bottom: 1px solid #dee2e6 !important;
+    padding: var(--header-padding-y) var(--header-padding-x) !important;
+    min-height: var(--header-height) !important;
+    max-height: var(--header-height) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1030 !important;
+    margin: 0 !important;
+}
+
+.app-header-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--header-gap) !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.app-header-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: var(--header-gap) !important;
+    flex-shrink: 0 !important;
+}
+
+.app-header-title {
+    font-size: var(--header-font-size) !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.app-header-user {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    font-size: var(--font-size-sm) !important;
+    color: var(--color-secondary) !important;
+    white-space: nowrap !important;
+    margin-right: 4px !important;
+}
+
+.app-header-user > i {
+    font-size: var(--font-size-base) !important;
+}
+
+/* Header Menu Button */
+.app-header-menu-btn {
+    height: var(--header-button-height) !important;
+    min-height: var(--header-button-height) !important;
+    padding: 4px 8px !important;
+    font-size: var(--font-size-lg) !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid var(--color-secondary) !important;
+    border-radius: 4px !important;
+    background-color: transparent !important;
+    color: var(--color-secondary) !important;
+    flex-shrink: 0 !important;
+}
+
+.app-header-menu-btn:hover {
+    background-color: var(--color-secondary) !important;
+    color: #fff !important;
+}
+
+.app-header-menu-btn > i {
+    font-size: var(--font-size-lg) !important;
+    line-height: 1 !important;
+}
+
+/* Header Buttons */
+.app-header-btn {
+    height: var(--header-button-height) !important;
+    min-height: var(--header-button-height) !important;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+}
+
+.app-header-btn > i {
+    font-size: var(--font-size-base) !important;
+    line-height: 1 !important;
+}
+
+.app-header-btn .spinner-border {
+    width: 14px !important;
+    height: 14px !important;
+    border-width: 2px !important;
+}
+
+/* Button color variants */
+.app-header-btn.btn-success {
+    background-color: var(--color-success) !important;
+    border-color: var(--color-success) !important;
+    color: #fff !important;
+}
+.app-header-btn.btn-success:hover {
+    background-color: #157347 !important;
+    border-color: var(--color-success-hover) !important;
+}
+
+.app-header-btn.btn-danger {
+    background-color: var(--color-danger) !important;
+    border-color: var(--color-danger) !important;
+    color: #fff !important;
+}
+.app-header-btn.btn-danger:hover {
+    background-color: var(--color-danger-hover) !important;
+    border-color: #b02a37 !important;
+}
+
+.app-header-btn.btn-secondary {
+    background-color: var(--color-secondary) !important;
+    border-color: var(--color-secondary) !important;
+    color: #fff !important;
+}
+.app-header-btn.btn-secondary:hover {
+    background-color: var(--color-secondary-hover) !important;
+    border-color: #565e64 !important;
+}
+
+.app-header-btn.btn-primary {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: #fff !important;
+}
+.app-header-btn.btn-primary:hover {
+    background-color: #0b5ed7 !important;
+    border-color: var(--color-primary-hover) !important;
+}
+
+/* PDF Dropdown Menu */
+.app-header-pdf-menu,
+.app-header-pdf-menu .btn {
+    height: var(--header-button-height) !important;
+    min-height: var(--header-button-height) !important;
+}
+
+.app-header-pdf-menu .btn {
+    padding: 0 12px !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+/* ========================================
+   CONTAINER AND LAYOUT
+   ======================================== */
+
+.container {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    max-height: 100vh;
+    max-width: 97%;
+    overflow: visible;
+}
+
+.container * {
+    box-sizing: border-box;
+}
+
+#root {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overscroll-behavior: contain;
+}
+
+#root > .container:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.container > .row:first-child,
+.container > div:first-child {
+    margin-top: 4px !important;
+}
+
+.table-responsive,
+.scroll-container,
+#root {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: auto;
+    overscroll-behavior: contain;
+}
+
+/* ========================================
+   UTILITY CLASSES - SPACING
+   ======================================== */
+
+/* Padding utilities */
+.pb-0 { padding-bottom: 0 !important; }
+.pb-1 { padding-bottom: 2px !important; }
+.pb-2 { padding-bottom: 3px !important; }
+.pb-3 { padding-bottom: 5px !important; }
+.pb-4 { padding-bottom: 9px !important; }
+.pb-5 { padding-bottom: 12px !important; }
+
+.pt-0 { padding-top: 0 !important; }
+.pt-1 { padding-top: 2px !important; }
+.pt-2 { padding-top: 3px !important; }
+.pt-3 { padding-top: 5px !important; }
+.pt-4 { padding-top: 9px !important; }
+.pt-5 { padding-top: 12px !important; }
+
+.ps-0 { padding-left: 0 !important; }
+.ps-1 { padding-left: 2px !important; }
+.ps-2 { padding-left: 3px !important; }
+.ps-3 { padding-left: 5px !important; }
+.ps-4 { padding-left: 9px !important; }
+.ps-5 { padding-left: 12px !important; }
+
+.pe-0 { padding-right: 0 !important; }
+.pe-1 { padding-right: 2px !important; }
+.pe-2 { padding-right: 3px !important; }
+.pe-3 { padding-right: 5px !important; }
+.pe-4 { padding-right: 9px !important; }
+.pe-5 { padding-right: 12px !important; }
+
+/* Margin utilities */
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: 2px !important; }
+.mb-2 { margin-bottom: 3px !important; }
+.mb-3 { margin-bottom: 5px !important; }
+.mb-4 { margin-bottom: 9px !important; }
+.mb-5 { margin-bottom: 12px !important; }
+
+.mt-0 { margin-top: 0 !important; }
+.mt-1 { margin-top: 2px !important; }
+.mt-2 { margin-top: 3px !important; }
+.mt-3 { margin-top: 5px !important; }
+.mt-4 { margin-top: 9px !important; }
+.mt-5 { margin-top: 12px !important; }
+
+.ms-0 { margin-left: 0 !important; }
+.ms-1 { margin-left: 2px !important; }
+.ms-2 { margin-left: 3px !important; }
+.ms-3 { margin-left: 5px !important; }
+.ms-4 { margin-left: 9px !important; }
+.ms-5 { margin-left: 12px !important; }
+
+.me-0 { margin-right: 0 !important; }
+.me-1 { margin-right: 2px !important; }
+.me-2 { margin-right: 3px !important; }
+.me-3 { margin-right: 5px !important; }
+.me-4 { margin-right: 9px !important; }
+.me-5 { margin-right: 12px !important; }
+
+/* Column padding */
+[class*="col-"] {
+    padding: 0 3px !important;
+}
+
+/* Grid and layout */
+.container, .row, .col, .col-auto,
+.col-sm, .col-md, .col-lg, .col-xl {
+    padding: 1px 3px !important;
+}
+
+.col {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.row {
+    --bs-gutter-y: 0;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin: 1px 0 !important;
+}
+
+.custom-margin {
+    padding: 0 !important;
+    margin: 3px 0 !important;
+}
+
+/* Modal and card headers/footers */
+.modal-header, .modal-footer,
+.card-header, .card-footer, .navbar-nav {
+    padding: 3px !important;
+}
+
+/* ========================================
+   FORM CONTROLS
+   ======================================== */
+
+/* Base form elements */
+.form-control, .form-select, .form-check-input {
+    border: 1px solid var(--border-color) !important;
+    font-size: var(--font-size-base) !important;
+}
+
+.form-control, .form-label, .btn, .card,
+.table, .table th, .table td,
+.modal-content, .navbar, .dropdown-menu, .list-group-item {
+    padding: 0 3px 1px 3px !important;
+    font-size: var(--font-size-base) !important;
+}
+
+/* Focus states */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: #212529 !important;
+    box-shadow: 0 0 0 0.18rem rgba(138, 148, 156, 0.25);
+    border-width: 1px !important;
+}
+
+/* Dropdown hover */
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #e2e6ea !important;
+    color: #000 !important;
+}
+
+/* ========================================
+   READONLY/DISABLED FIELD STYLING
+   ======================================== */
+
+.form-control:read-only,
+.form-select:disabled,
+textarea.form-control:read-only,
+input[type="date"]:read-only,
+input[type="datetime-local"]:read-only,
+input[type="time"]:read-only,
+.btn-outline-secondary:disabled,
+.rc-input-number-input:disabled {
+    background-color: var(--readonly-bg) !important;
+    color: var(--readonly-color) !important;
+    border-color: var(--readonly-border) !important;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+    font-size: var(--font-size-base) !important;
+}
+
+.form-check-input:disabled {
+    background-color: var(--readonly-bg) !important;
+    border-color: var(--readonly-border) !important;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+}
+
+.form-check-input:disabled:checked {
+    background-color: #0066cc !important;
+    border-color: var(--readonly-border) !important;
+}
+
+.form-control:read-only:focus,
+.form-select:disabled:focus,
+.form-check-input:disabled:focus,
+.rc-input-number-input:disabled:focus {
+    border-color: var(--readonly-border) !important;
+    box-shadow: 0 0 0 0.18rem rgba(184, 218, 255, 0.25) !important;
+}
+
+/* ========================================
+   RC INPUT NUMBER COMPONENT
+   ======================================== */
+
+.rc-input-number {
+    display: block;
+    width: 100%;
+    border-width: 0 !important;
+    padding: 0 !important;
+}
+
+.rc-input-number-input {
+    height: calc(1.5em + 0.35rem);
+    padding: 0.2rem 0.4rem;
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25rem;
+    width: 100%;
+    text-align: right;
+    box-sizing: border-box;
+    outline: none !important;
+}
+
+.rc-input-number-input:focus {
+    border-color: #212529 !important;
+    box-shadow: 0 0 0 0.18rem rgba(138, 148, 156, 0.25) !important;
+}
+
+.rc-input-number-handler-wrap {
+    display: none !important;
+}
+
+/* ========================================
+   ICON BUTTONS WITH TOOLTIPS
+   ======================================== */
+
+/* Unified icon button base - applies to both .app-icon-btn and .btn-icon-only */
+.app-icon-btn,
+.btn-icon-only {
+    background: transparent !important;
+    border: none !important;
+    padding: 6px !important;
+    cursor: pointer !important;
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    border-radius: 6px !important;
+    transition: background 0.2s, color 0.2s !important;
+    margin: 0 !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+}
+
+.app-icon-btn:hover,
+.btn-icon-only:hover {
+    background: rgba(0, 0, 0, 0.05) !important;
+}
+
+.app-icon-btn > i,
+.btn-icon-only > i {
+    font-size: 18px !important;
+    line-height: 1 !important;
+}
+
+/* Tooltip for icon buttons */
+.app-icon-btn .tooltip-text,
+.app-icon-btn span,
+.btn-icon-only span {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translate(-50%, -8px);
+    background-color: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 4px 8px;
+    font-size: var(--font-size-sm);
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 1000;
+    pointer-events: none;
+    font-weight: normal;
+}
+
+.app-icon-btn .tooltip-text::after,
+.app-icon-btn span::after,
+.btn-icon-only span::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.85) transparent transparent transparent;
+}
+
+.app-icon-btn:hover .tooltip-text,
+.app-icon-btn:hover span,
+.btn-icon-only:hover span {
+    display: block;
+}
+
+/* Color Variants - unified for both classes */
+.app-icon-btn.btn-primary, .app-icon-btn.text-primary,
+.btn-icon-only.text-primary {
+    color: var(--color-primary) !important;
+}
+.app-icon-btn.btn-primary:hover, .app-icon-btn.text-primary:hover,
+.btn-icon-only.text-primary:hover {
+    color: var(--color-primary-hover) !important;
+}
+
+.app-icon-btn.btn-warning, .app-icon-btn.text-warning,
+.btn-icon-only.text-warning {
+    color: var(--color-warning) !important;
+}
+.app-icon-btn.btn-warning:hover, .app-icon-btn.text-warning:hover,
+.btn-icon-only.text-warning:hover {
+    color: var(--color-warning-hover) !important;
+}
+
+.app-icon-btn.btn-danger, .app-icon-btn.text-danger,
+.btn-icon-only.text-danger {
+    color: var(--color-danger) !important;
+}
+.app-icon-btn.btn-danger:hover, .app-icon-btn.text-danger:hover,
+.btn-icon-only.text-danger:hover {
+    color: var(--color-danger-hover) !important;
+}
+
+.app-icon-btn.btn-success, .app-icon-btn.text-success,
+.btn-icon-only.text-success {
+    color: var(--color-success) !important;
+}
+.app-icon-btn.btn-success:hover, .app-icon-btn.text-success:hover,
+.btn-icon-only.text-success:hover {
+    color: var(--color-success-hover) !important;
+}
+
+/* Size Variants */
+.app-icon-btn-sm {
+    padding: 4px !important;
+    font-size: var(--font-size-lg) !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
+}
+.app-icon-btn-sm > i { font-size: var(--font-size-lg) !important; }
+
+.app-icon-btn-lg {
+    padding: 8px !important;
+    font-size: 20px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+}
+.app-icon-btn-lg > i { font-size: 20px !important; }
+
+/* Table-specific button sizing */
+.table-list tbody .app-icon-btn,
+.table-list tbody .btn-icon-only {
+    padding: 5px !important;
+    font-size: 18px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+}
+.table-list tbody .app-icon-btn > i,
+.table-list tbody .btn-icon-only > i {
+    font-size: 18px !important;
+}
+
+.table-edit tbody .app-icon-btn {
+    padding: 6px !important;
+    font-size: 18px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+}
+.table-edit tbody .app-icon-btn > i { font-size: 18px !important; }
+
+.table-edit tbody .btn-group,
+.table-edit tbody .btn-group-sm {
+    gap: 4px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+/* Standard Bootstrap Buttons */
+.btn:not(.app-icon-btn):not(.btn-icon-only):not(.app-header-btn) {
+    font-size: var(--font-size-base) !important;
+    padding: 0.3rem 0.6rem !important;
+}
+
+.btn-sm:not(.app-icon-btn):not(.btn-icon-only):not(.app-icon-btn-sm) {
+    font-size: var(--font-size-sm) !important;
+    padding: 0.25rem 0.5rem !important;
+}
+
+.btn-lg:not(.app-icon-btn):not(.btn-icon-only):not(.app-icon-btn-lg) {
+    font-size: var(--font-size-lg) !important;
+    padding: 0.5rem 1rem !important;
+}
+
+/* ========================================
+   TABLES
+   ======================================== */
+
+.table {
+    font-size: var(--font-size-base) !important;
+}
+
+/* List Screen Tables */
+.table-list thead th {
+    padding: 2px 3px !important;
+    font-size: var(--font-size-base) !important;
+    font-weight: 600;
+    vertical-align: middle !important;
+    line-height: 1.2 !important;
+}
+
+.table-list tbody td {
+    padding: 1px 3px !important;
+    font-size: var(--font-size-base) !important;
+    vertical-align: middle !important;
+    line-height: 1.2 !important;
+    height: auto !important;
+}
+
+.table-list tbody tr {
+    height: auto !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+}
+
+/* Edit Screen Tables */
+.table-edit thead th {
+    padding: 3px 4px !important;
+    font-size: var(--font-size-base) !important;
+    font-weight: 600;
+}
+
+.table-edit tbody td {
+    padding: 2px 4px !important;
+    font-size: var(--font-size-base) !important;
+}
+
+/* Form Tables */
+.table-form thead th,
+.table-form tbody td {
+    padding: 1px 3px !important;
+    font-size: var(--font-size-base) !important;
+}
+
+/* Fallback - Default Table Styles */
+.table:not(.table-list):not(.table-edit):not(.table-form) thead th,
+.table:not(.table-list):not(.table-edit):not(.table-form) tbody td {
+    padding: 2px 3px !important;
+    font-size: var(--font-size-base) !important;
+}
+.table:not(.table-list):not(.table-edit):not(.table-form) thead th {
+    font-weight: 600;
+}
+
+/* ========================================
+   LOOKUP COMPONENT
+   ======================================== */
+
+.d-flex.lookup-enabled,
+.d-flex.lookup-disabled {
+    padding: 0 !important;
+    margin: 0 !important;
+    align-items: stretch !important;
+}
+
+.lookup-enabled > .form-control,
+.lookup-disabled > .form-control {
+    height: 21px !important;
+    min-height: 21px !important;
+    padding: 1px 3px !important;
+    font-size: var(--font-size-base) !important;
+    line-height: 1.35 !important;
+    border-radius: 0.25rem 0 0 0.25rem !important;
+}
+
+.lookup-enabled > .btn,
+.lookup-disabled > .btn {
+    height: 21px !important;
+    min-height: 21px !important;
+    padding: 0 !important;
+    width: 28px !important;
+    font-size: var(--font-size-sm) !important;
+    line-height: 1 !important;
+    border-radius: 0 0.25rem 0.25rem 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.lookup-enabled > .btn > i,
+.lookup-disabled > .btn > i {
+    font-size: var(--font-size-sm) !important;
+    line-height: 1 !important;
+}
+
+.lookup-enabled > .form-control:read-only {
+    background-color: #fff !important;
+    color: #212529 !important;
+    border-color: var(--border-color) !important;
+    cursor: default !important;
+}
+
+.lookup-disabled > .form-control:read-only {
+    background-color: var(--readonly-bg) !important;
+    color: var(--readonly-color) !important;
+    border-color: var(--readonly-border) !important;
+    cursor: not-allowed !important;
+}
+
+/* ========================================
+   OTHER COMPONENTS
+   ======================================== */
+
+.form-label {
+    font-size: var(--font-size-base) !important;
+    margin-bottom: 0.2rem !important;
+}
+
+.modal-title { font-size: var(--font-size-lg) !important; }
+.modal-body { font-size: var(--font-size-base) !important; }
+
+.alert {
+    font-size: 13px !important;
+    padding: 6px 12px !important;
+    margin-bottom: 4px !important;
+}
+
+.alert .btn-close {
+    padding: 4px !important;
+    font-size: 10px !important;
+}
+
+.dropdown-item {
+    font-size: var(--font-size-base) !important;
+    padding: 0.3rem 0.6rem !important;
+}
+
+.badge {
+    font-size: var(--font-size-sm) !important;
+    padding: 0.3em 0.5em !important;
+}
+
+.breadcrumb { font-size: var(--font-size-base) !important; }
+.pagination { font-size: var(--font-size-base) !important; }
+.page-link { padding: 0.3rem 0.6rem !important; }
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+
+@media (max-width: 768px) {
+    .app-header-title {
+        font-size: var(--font-size-base) !important;
+    }
+    
+    .app-header-btn {
+        padding: 0 8px !important;
+        font-size: var(--font-size-sm) !important;
+    }
+    
+    .app-header-user {
+        display: none !important;
+    }
+}
+
+/* ============================================================================
+   END OF OPTIMIZED CSS
+   ============================================================================ */

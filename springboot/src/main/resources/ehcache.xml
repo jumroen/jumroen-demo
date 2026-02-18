@@ -1,0 +1,44 @@
+<config xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+	xmlns='http://www.ehcache.org/v3'
+	xmlns:jsr107='http://www.ehcache.org/v3/jsr107'
+	xsi:schemaLocation="http://www.ehcache.org/v3  file:C:\work\springboot-lab\erp\src\main\resources\ehcache-core-3.0.xsd">
+
+      <!-- 🔹 Directory สำหรับเก็บ persistent cache data -->
+    <persistence directory="C:/temp/springboot/ehcache/data"/>
+
+    <!-- ====================================================
+         🔹 DEFAULT QUERY CACHE REGIONS (Hibernate built-in)
+         ==================================================== -->
+    <cache alias="default-query-results-region">
+        <expiry><ttl unit="hours">1</ttl></expiry>
+        <resources>
+            <heap unit="entries">1000</heap>
+            <disk persistent="true" unit="MB">50</disk>
+        </resources>
+    </cache>
+
+    <cache alias="default-update-timestamps-region">
+        <expiry><none/></expiry>
+        <resources><heap unit="entries">5000</heap></resources>
+    </cache>
+
+    <!-- ====================================================
+         🔹 ENTITY CACHE TEMPLATE
+         ==================================================== -->
+    <cache-template name="entity-cache">
+        <expiry>
+            <ttl unit="minutes">30</ttl>
+        </expiry>
+        <resources>
+            <heap unit="entries">2000</heap>
+            <disk persistent="true" unit="MB">100</disk>
+        </resources>
+    </cache-template>
+
+    <!-- Entity-specific caches (using full class names as Hibernate expects) -->
+    <cache alias="com.dimension.myapp.cf.TransactionType" uses-template="entity-cache"/>
+    <cache alias="com.dimension.myapp.cf.TransactionSource" uses-template="entity-cache"/>
+    <cache alias="com.dimension.myapp.om.SalesIssue" uses-template="entity-cache"/>
+    <cache alias="com.dimension.myapp.om.SalesIssueDetail" uses-template="entity-cache"/>
+    
+</config>
